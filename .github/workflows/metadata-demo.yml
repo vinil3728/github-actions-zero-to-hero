@@ -1,0 +1,46 @@
+
+name: Workflow Configuration Lab
+
+run-name: Lab triggered by ${{ github.actor }}
+
+on:
+  push:
+
+permissions:
+  contents: read
+
+env:
+  APP_NAME: DevOps-Learning
+  PROJECT: GitHub-Actions
+
+jobs:
+  workflow-info:
+    name: Display Workflow Information
+    runs-on: ubuntu-latest
+
+    env:
+      ENVIRONMENT: Development
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Display workflow information
+        run: |
+          echo "Application: $APP_NAME"
+          echo "Project: $PROJECT"
+          echo "Environment: $ENVIRONMENT"
+
+      - name: Display step-level environment
+        env:
+          VERSION: 1.0
+        run: |
+          echo "Application: $APP_NAME"
+          echo "Environment: $ENVIRONMENT"
+          echo "Version: $VERSION"
+
+      - name: Display GitHub actor
+        run: echo "Triggered by ${{ github.actor }}"
+
+      - name: Display repository
+        run: echo "Repository: ${{ github.repository }}"
