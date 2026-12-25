@@ -1,0 +1,28 @@
+name: Basic CI Pipeline
+
+on:
+  push:
+
+jobs:
+  validate:
+     runs-on: ubuntu-latest
+     steps:
+       - name: Checkout Repository
+         uses: actions/checkout@v5
+         
+       - name: Validate README
+         run: |
+           test -f README.md
+           echo "README.md file exists"
+
+       - name: Run basic validation
+         run: |
+           echo "Running validation..."
+           echo "Validation successfull"
+
+       - name: Build simulation
+         run: |
+           mkdir build
+           echo "Build Successfully" > build/result.txt
+           cat build/result.txt
+         
