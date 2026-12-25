@@ -1,3 +1,4 @@
+# This workflow runs on every push event
 name: GitHub Actions Architecture lab
 
 on:
