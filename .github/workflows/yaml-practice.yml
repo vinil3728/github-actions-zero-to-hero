@@ -1,0 +1,29 @@
+
+name: YAML Fundamentals Lab
+
+on:
+  push:
+
+jobs:
+  yaml-practice:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Display application details
+        run: |
+          echo "Application: HRMS"
+          echo "Environment: Development"
+          echo "Learning: GitHub Actions"
+
+      - name: Display runner information
+        run: |
+          echo "Operating System:"
+          uname -a
+
+      - name: Execute multiple commands
+        run: |
+          mkdir practice
+          cd practice
+          touch first.txt
+          touch second.txt
+          ls -la
