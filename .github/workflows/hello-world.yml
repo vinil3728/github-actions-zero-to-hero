@@ -1,19 +1,33 @@
-
-name: My First GitHub Actions Workflow
+name: GitHub Actions Architecture lab
 
 on:
   push:
 
 jobs:
-  hello-world:
+  job-one:
     runs-on: ubuntu-latest
-
     steps:
-      - name: Print welcome message
-        run: echo "Hello! My first GitHub Actions workflow is running."
+      - name: Step 1
+        run: echo "Exceuting first job"
 
-      - name: Print current date
-        run: date
+      - name: Step 2
+        run: echo "First job completed"
+        
+  job-two:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Step 1
+        run: echo "Executing second job"
 
-      - name: Print working directory
-        run: pwd
+      - name: Step 2
+        run: echo "Second job completed"
+        
+  job-three:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Step 1
+        run: echo "Executing third job"
+
+      - name: Step 2
+        run: echo "Third job completed"
+        
